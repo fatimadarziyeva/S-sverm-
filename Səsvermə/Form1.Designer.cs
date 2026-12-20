@@ -31,28 +31,10 @@
             label1 = new Label();
             groupBox1 = new GroupBox();
             button1 = new Button();
-            textBox3 = new TextBox();
-            textBox2 = new TextBox();
             textBox1 = new TextBox();
-            label4 = new Label();
-            label3 = new Label();
             label2 = new Label();
             groupBox2 = new GroupBox();
-            label13 = new Label();
-            label12 = new Label();
-            label11 = new Label();
-            label10 = new Label();
-            label9 = new Label();
-            label8 = new Label();
-            progressBar3 = new ProgressBar();
-            progressBar2 = new ProgressBar();
-            progressBar1 = new ProgressBar();
-            button4 = new Button();
-            button3 = new Button();
-            button2 = new Button();
-            label7 = new Label();
-            label6 = new Label();
-            label5 = new Label();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             panel1 = new Panel();
             label17 = new Label();
             label16 = new Label();
@@ -78,16 +60,12 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(button1);
-            groupBox1.Controls.Add(textBox3);
-            groupBox1.Controls.Add(textBox2);
             groupBox1.Controls.Add(textBox1);
-            groupBox1.Controls.Add(label4);
-            groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
             groupBox1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox1.Location = new Point(12, 64);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1013, 195);
+            groupBox1.Size = new Size(1013, 98);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Namizədlərin Qeydiyyatı";
@@ -95,27 +73,13 @@
             // button1
             // 
             button1.BackColor = Color.RoyalBlue;
-            button1.Location = new Point(770, 62);
+            button1.Location = new Point(780, 24);
             button1.Name = "button1";
-            button1.Size = new Size(207, 86);
+            button1.Size = new Size(207, 52);
             button1.TabIndex = 6;
-            button1.Text = "Səsverməni Başlat";
+            button1.Text = "Namizəd Əlavə Et";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(146, 146);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(502, 30);
-            textBox3.TabIndex = 5;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(146, 94);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(502, 30);
-            textBox2.TabIndex = 4;
             // 
             // textBox1
             // 
@@ -124,195 +88,35 @@
             textBox1.Size = new Size(502, 30);
             textBox1.TabIndex = 3;
             // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(6, 149);
-            label4.Name = "label4";
-            label4.Size = new Size(126, 23);
-            label4.TabIndex = 2;
-            label4.Text = "3-cü Namizəd:";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(6, 94);
-            label3.Name = "label3";
-            label3.Size = new Size(121, 23);
-            label3.TabIndex = 1;
-            label3.Text = "2-ci Namizəd:";
-            // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(6, 39);
             label2.Name = "label2";
-            label2.Size = new Size(121, 23);
+            label2.Size = new Size(116, 23);
             label2.TabIndex = 0;
-            label2.Text = "1-ci Namizəd:";
+            label2.Text = "Namizəd adı:";
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(label13);
-            groupBox2.Controls.Add(label12);
-            groupBox2.Controls.Add(label11);
-            groupBox2.Controls.Add(label10);
-            groupBox2.Controls.Add(label9);
-            groupBox2.Controls.Add(label8);
-            groupBox2.Controls.Add(progressBar3);
-            groupBox2.Controls.Add(progressBar2);
-            groupBox2.Controls.Add(progressBar1);
-            groupBox2.Controls.Add(button4);
-            groupBox2.Controls.Add(button3);
-            groupBox2.Controls.Add(button2);
-            groupBox2.Controls.Add(label7);
-            groupBox2.Controls.Add(label6);
-            groupBox2.Controls.Add(label5);
+            groupBox2.Controls.Add(flowLayoutPanel1);
             groupBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            groupBox2.Location = new Point(12, 265);
+            groupBox2.Location = new Point(12, 168);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1013, 192);
+            groupBox2.Size = new Size(1013, 307);
             groupBox2.TabIndex = 7;
             groupBox2.TabStop = false;
             groupBox2.Text = "2. Səsvermə və Canlı Qrafik";
             // 
-            // label13
+            // flowLayoutPanel1
             // 
-            label13.AutoSize = true;
-            label13.Location = new Point(959, 137);
-            label13.Name = "label13";
-            label13.Size = new Size(35, 23);
-            label13.TabIndex = 14;
-            label13.Text = "0%";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Location = new Point(959, 93);
-            label12.Name = "label12";
-            label12.Size = new Size(35, 23);
-            label12.TabIndex = 13;
-            label12.Text = "0%";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(959, 49);
-            label11.Name = "label11";
-            label11.Size = new Size(35, 23);
-            label11.TabIndex = 12;
-            label11.Text = "0%";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.BackColor = Color.RoyalBlue;
-            label10.Location = new Point(903, 137);
-            label10.Name = "label10";
-            label10.Size = new Size(20, 23);
-            label10.TabIndex = 11;
-            label10.Text = "0";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.BackColor = Color.RoyalBlue;
-            label9.Location = new Point(903, 96);
-            label9.Name = "label9";
-            label9.Size = new Size(20, 23);
-            label9.TabIndex = 10;
-            label9.Text = "0";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.BackColor = Color.RoyalBlue;
-            label8.Location = new Point(903, 49);
-            label8.Name = "label8";
-            label8.Size = new Size(20, 23);
-            label8.TabIndex = 9;
-            label8.Text = "0";
-            // 
-            // progressBar3
-            // 
-            progressBar3.Location = new Point(383, 134);
-            progressBar3.Name = "progressBar3";
-            progressBar3.Size = new Size(495, 29);
-            progressBar3.TabIndex = 8;
-            // 
-            // progressBar2
-            // 
-            progressBar2.Location = new Point(383, 90);
-            progressBar2.Name = "progressBar2";
-            progressBar2.Size = new Size(495, 29);
-            progressBar2.TabIndex = 7;
-            // 
-            // progressBar1
-            // 
-            progressBar1.Location = new Point(383, 43);
-            progressBar1.Name = "progressBar1";
-            progressBar1.Size = new Size(495, 29);
-            progressBar1.TabIndex = 6;
-            // 
-            // button4
-            // 
-            button4.BackColor = Color.RoyalBlue;
-            button4.Location = new Point(257, 134);
-            button4.Name = "button4";
-            button4.Size = new Size(111, 29);
-            button4.TabIndex = 5;
-            button4.Text = "Səs ver";
-            button4.UseVisualStyleBackColor = false;
-            button4.Click += button4_Click;
-            // 
-            // button3
-            // 
-            button3.BackColor = Color.RoyalBlue;
-            button3.Location = new Point(257, 90);
-            button3.Name = "button3";
-            button3.Size = new Size(111, 29);
-            button3.TabIndex = 4;
-            button3.Text = "Səs ver";
-            button3.UseVisualStyleBackColor = false;
-            button3.Click += button3_Click;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.RoyalBlue;
-            button2.Location = new Point(257, 43);
-            button2.Name = "button2";
-            button2.Size = new Size(111, 29);
-            button2.TabIndex = 3;
-            button2.Text = "Səs ver";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(6, 140);
-            label7.Name = "label7";
-            label7.Size = new Size(96, 23);
-            label7.TabIndex = 2;
-            label7.Text = "Namizəd 3";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(6, 93);
-            label6.Name = "label6";
-            label6.Size = new Size(96, 23);
-            label6.TabIndex = 1;
-            label6.Text = "Namizəd 2";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(6, 46);
-            label5.Name = "label5";
-            label5.Size = new Size(96, 23);
-            label5.TabIndex = 0;
-            label5.Text = "Namizəd 1";
+            flowLayoutPanel1.AutoScroll = true;
+            flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
+            flowLayoutPanel1.Location = new Point(3, 26);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(1004, 275);
+            flowLayoutPanel1.TabIndex = 0;
+            flowLayoutPanel1.WrapContents = false;
             // 
             // panel1
             // 
@@ -333,11 +137,12 @@
             // 
             label17.AutoSize = true;
             label17.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label17.Location = new Point(739, 76);
+            label17.Location = new Point(750, 69);
             label17.Name = "label17";
             label17.Size = new Size(27, 20);
             label17.TabIndex = 5;
             label17.Text = "---";
+            label17.Click += label17_Click;
             // 
             // label16
             // 
@@ -410,7 +215,6 @@
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
-            groupBox2.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -422,28 +226,9 @@
         private Label label1;
         private GroupBox groupBox1;
         private Button button1;
-        private TextBox textBox3;
-        private TextBox textBox2;
         private TextBox textBox1;
-        private Label label4;
-        private Label label3;
         private Label label2;
         private GroupBox groupBox2;
-        private Button button4;
-        private Button button3;
-        private Button button2;
-        private Label label7;
-        private Label label6;
-        private Label label5;
-        private Label label8;
-        private ProgressBar progressBar3;
-        private ProgressBar progressBar2;
-        private ProgressBar progressBar1;
-        private Label label13;
-        private Label label12;
-        private Label label11;
-        private Label label10;
-        private Label label9;
         private Panel panel1;
         private Label label15;
         private Label label14;
@@ -451,5 +236,6 @@
         private Label label16;
         private Button button6;
         private Button button5;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }

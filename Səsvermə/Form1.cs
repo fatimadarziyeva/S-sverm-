@@ -7,141 +7,157 @@ namespace Səsvermə
             InitializeComponent();
         }
 
-        int ses1 = 0;
-        int ses2 = 0;
-        int ses3 = 0;
-        int umumiSes = 0;
+        List<string> adlar = new List<string>();
+        List<int> sesler = new List<int>();
+        List<ProgressBar> qrafikler = new List<ProgressBar>();
+        List<Label> sayLabeller = new List<Label>();
+        List<Label> faizLabeller = new List<Label>();
 
+        int umumiSes = 0;
         private void Form1_Load(object sender, EventArgs e)
         {
-            button2.Enabled = false;
-            button3.Enabled = false;
-            button4.Enabled = false;
-            button5.Enabled = false;
         }
 
         void QrafikiYenile()
         {
-            int faiz1 = (ses1 * 100) / umumiSes;
-            int faiz2 = (ses2 * 100) / umumiSes;
-            int faiz3 = (ses3 * 100) / umumiSes;
+            if (umumiSes == 0) return;
 
-            progressBar1.Value = faiz1;
-            progressBar2.Value = faiz2;
-            progressBar3.Value = faiz3;
-
-            label11.Text = faiz1 + "%";
-            label12.Text = faiz2 + "%";
-            label13.Text = faiz3 + "%";
+            for (int i = 0; i < adlar.Count; i++)
+            {
+                int faiz = (sesler[i] * 100) / umumiSes;
+                qrafikler[i].Value = faiz;
+                sayLabeller[i].Text = sesler[i].ToString();
+                faizLabeller[i].Text = faiz + "%";
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (textBox1.Text == "" || textBox2.Text == "" || textBox3.Text == "")
+            if (textBox1.Text.Trim() == "")
             {
-                MessageBox.Show("Zəhmət olmasa bütün namizədlərin adlarını daxil edin!");
+                MessageBox.Show("Zəhmət olmasa namizədin adını yazın!");
+                return;
             }
-            else
+
+            int sira = adlar.Count; 
+            string ad = textBox1.Text.Trim();
+
+            adlar.Add(ad);
+            sesler.Add(0);
+
+            Panel setir = new Panel();
+            setir.Size = new Size(900, 65);
+            setir.BackColor = Color.Navy;
+
+            Label lblAd = new Label();
+            lblAd.AutoSize = false;
+            lblAd.MaximumSize = new Size(260, 0);
+            lblAd.Text = ad;
+            lblAd.ForeColor = Color.White;
+            lblAd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblAd.Location = new Point(10, 0);
+            lblAd.Size = new Size(260, 65); 
+            lblAd.TextAlign = ContentAlignment.MiddleLeft; 
+
+            Button btnSes = new Button();
+            btnSes.Text = "Səs ver";
+            btnSes.BackColor = Color.RoyalBlue;
+            btnSes.ForeColor = Color.White;
+            btnSes.Location = new Point(280, 17);
+            btnSes.Size = new Size(95, 30);
+
+            btnSes.Click += (s, ev) =>
             {
-                label5.Text = textBox1.Text;
-                label6.Text = textBox2.Text;
-                label7.Text = textBox3.Text;
+                sesler[sira]++;
+                umumiSes++;
+                label15.Text = umumiSes.ToString();
+                QrafikiYenile();
+            };
 
-                button2.Enabled = true;
-                button3.Enabled = true;
-                button4.Enabled = true;
-                button5.Enabled = true;
+            ProgressBar pb = new ProgressBar();
+            pb.Location = new Point(390, 20);
+            pb.Size = new Size(370, 25);
+            pb.Maximum = 100;
 
-                groupBox1.Enabled = false;
-            }
-        }
+            Label lblSay = new Label();
+            lblSay.Text = "0";
+            lblSay.ForeColor = Color.White;
+            lblSay.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblSay.Location = new Point(775, 20);
+            lblSay.Size = new Size(40, 25);
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            ses1++;
-            umumiSes++;
-            label8.Text = ses1.ToString();
-            label15.Text = umumiSes.ToString();
-            QrafikiYenile();
-        }
+            Label lblFaiz = new Label();
+            lblFaiz.Text = "0%";
+            lblFaiz.ForeColor = Color.White;
+            lblFaiz.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblFaiz.Location = new Point(820, 20);
+            lblFaiz.Size = new Size(55, 25);
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            ses2++;
-            umumiSes++;
-            label9.Text = ses2.ToString();
-            label15.Text = umumiSes.ToString();
-            QrafikiYenile();
-        }
+            qrafikler.Add(pb);
+            sayLabeller.Add(lblSay);
+            faizLabeller.Add(lblFaiz);
 
-        private void button4_Click(object sender, EventArgs e)
-        {
-            ses3++;
-            umumiSes++;
-            label10.Text = ses3.ToString();
-            label15.Text = umumiSes.ToString();
-            QrafikiYenile();
+            setir.Controls.Add(lblAd);
+            setir.Controls.Add(btnSes);
+            setir.Controls.Add(pb);
+            setir.Controls.Add(lblSay);
+            setir.Controls.Add(lblFaiz);
+
+            flowLayoutPanel1.Controls.Add(setir);
+            textBox1.Clear();
+            textBox1.Focus();
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            if (umumiSes == 0)
+            if (adlar.Count == 0 || umumiSes == 0)
             {
-                MessageBox.Show("Hələ heç kim səs verməyib!");
+                MessageBox.Show("Hələ səs verilməyib!");
+                return;
             }
-            else if (ses1 > ses2 && ses1 > ses3)
+
+            int maxSes = sesler[0];
+            string qalibAd = adlar[0];
+            int beraberSay = 1;
+
+            for (int i = 1; i < sesler.Count; i++)
             {
-                label17.Text = label5.Text + " (" + ses1 + " səs)";
+                if (sesler[i] > maxSes)
+                {
+                    maxSes = sesler[i];
+                    qalibAd = adlar[i];
+                    beraberSay = 1;
+                }
+                else if (sesler[i] == maxSes)
+                {
+                    beraberSay++;
+                }
             }
-            else if (ses2 > ses1 && ses2 > ses3)
-            {
-                label17.Text = label6.Text + " (" + ses2 + " səs)";
-            }
-            else if (ses3 > ses1 && ses3 > ses2)
-            {
-                label17.Text = label7.Text + " (" + ses3 + " səs)";
-            }
+
+            if (beraberSay > 1)
+                label17.Text = "Səslər bərabərdir (" + maxSes + " səs)";
             else
-            {
-                label17.Text = "Səslər bərabərdir!";
-            }
+                label17.Text = qalibAd + " (" + maxSes + " səs)";
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            ses1 = 0;
-            ses2 = 0;
-            ses3 = 0;
+            adlar.Clear();
+            sesler.Clear();
+            qrafikler.Clear();
+            sayLabeller.Clear();
+            faizLabeller.Clear();
+            flowLayoutPanel1.Controls.Clear();
+
             umumiSes = 0;
-
-            textBox1.Text = "";
-            textBox2.Text = "";
-            textBox3.Text = "";
-
-            label5.Text = "Namizəd 1";
-            label6.Text = "Namizəd 2";
-            label7.Text = "Namizəd 3";
-
-            label8.Text = "0";
-            label9.Text = "0";
-            label10.Text = "0";
-
-            label11.Text = "0%";
-            label12.Text = "0%";
-            label13.Text = "0%";
-
             label15.Text = "0";
             label17.Text = "---";
+            textBox1.Clear();
+        }
 
-            progressBar1.Value = 0;
-            progressBar2.Value = 0;
-            progressBar3.Value = 0;
+        private void label17_Click(object sender, EventArgs e)
+        {
 
-            groupBox1.Enabled = true;
-            button2.Enabled = false;
-            button3.Enabled = false;
-            button4.Enabled = false;
-            button5.Enabled = false;
         }
     }
 }
